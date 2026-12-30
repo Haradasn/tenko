@@ -157,7 +157,7 @@ class MainTest {
                   ワークフロー  予定  動いた  遅れ  抜け  待ち  遅れの中央値  最長の空き
                   job.yml          4       2     1     1     1           2分  13時間58分
                   抜け job.yml  12/9(水) 15:00
-                """, out.toString());
+                """.replace("\n", System.lineSeparator()), out.toString());
         assertTrue(requests.stream().allMatch(request -> request.startsWith("GET ")), requests::toString);
     }
 
