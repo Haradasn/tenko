@@ -131,7 +131,9 @@ public final class Main {
             out.println(new JsonReport().render(inspection.reports()));
         } else {
             TextReport text = new TextReport(common.zone, list);
-            out.println(String.join("\n", inspection.reports().stream().map(text::render).toList()).stripTrailing());
+            String all = String.join("\n", inspection.reports().stream().map(text::render).toList());
+            // 改行は、動かしている OS のものにそろえる
+            all.stripTrailing().lines().forEach(out::println);
         }
         out.flush();
         if (inspection.failed()) {

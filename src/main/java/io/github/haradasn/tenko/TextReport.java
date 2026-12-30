@@ -21,7 +21,7 @@ final class TextReport {
 
     String render(Report report) {
         StringBuilder out = new StringBuilder();
-        out.append("%s  %s 〜 %s (%s)%n".formatted(
+        out.append("%s  %s 〜 %s (%s)\n".formatted(
                 report.repository(),
                 Format.time(report.since(), zone),
                 Format.time(report.until(), zone),
@@ -35,7 +35,7 @@ final class TextReport {
         for (Report.Result result : report.results()) {
             switch (result) {
                 case Report.Checked checked -> notes(checked, out);
-                case Report.Unreadable unreadable -> out.append("  ! %s: %s%n"
+                case Report.Unreadable unreadable -> out.append("  ! %s: %s\n"
                         .formatted(unreadable.workflow().fileName(), unreadable.reason()));
             }
         }
@@ -77,19 +77,19 @@ final class TextReport {
     private void notes(Report.Checked checked, StringBuilder out) {
         String name = checked.workflow().fileName();
         if (checked.workflow().disabledByGitHub()) {
-            out.append("  ! %s: リポジトリに60日間動きがなく、GitHub が止めています%n".formatted(name));
+            out.append("  ! %s: リポジトリに60日間動きがなく、GitHub が止めています\n".formatted(name));
         } else if (!checked.workflow().active()) {
-            out.append("  - %s: %s に止められています%n"
+            out.append("  - %s: %s に止められています\n"
                     .formatted(name, Format.time(checked.workflow().updatedAt(), zone)));
         }
         if (!checked.rollCall().unplanned().isEmpty()) {
-            out.append("  - %s: どの予定にも当てはまらない実行が %d 回ありました%n"
+            out.append("  - %s: どの予定にも当てはまらない実行が %d 回ありました\n"
                     .formatted(name, checked.rollCall().unplanned().size()));
         }
         if (listMissed) {
             for (RollCall.Entry entry : checked.rollCall().entries()) {
                 if (entry.status() == Status.MISSED) {
-                    out.append("  抜け %s  %s%n".formatted(name, Format.time(entry.due(), zone)));
+                    out.append("  抜け %s  %s\n".formatted(name, Format.time(entry.due(), zone)));
                 }
             }
         }
